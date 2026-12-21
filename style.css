@@ -2752,3 +2752,29 @@ body.cursor-hover .custom-cursor-ring {
     justify-content: center;
   }
 }
+
+.showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 18px;
+}
+
+.showcase-card {
+  padding: 12px;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.showcase-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 10px;
+  display: block;
+}
+
+.showcase-card figcaption {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
