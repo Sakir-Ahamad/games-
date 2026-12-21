@@ -35,8 +35,8 @@ A responsive full-stack web application built with **React.js (Vite)** on the fr
 Admin credentials and server port are configured in `backend/.env` (ignored by git so secrets stay local). A template is provided at `backend/.env.example`:
 
 ```env
-ADMIN_USERNAME=Sakir
-ADMIN_PASSWORD=Sakir2159
+ADMIN_USERNAME=""
+ADMIN_PASSWORD=""
 PORT=5000
 ```
 
