@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+login page created/backend/node_modules/
+login page created/frontend/node_modules/
+
+# Build outputs
+login page created/frontend/dist/
+
+# Runtime audit logs
+login page created/backend/data/login-logs.json
+
+# Environment files
+.env
+.env.*
+!.env.example
