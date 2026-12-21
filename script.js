@@ -969,7 +969,7 @@
 
   if (!lightbox || !lightboxImg) return;
 
-  document.querySelectorAll('.showcase-card[data-preview]').forEach((card) => {
+ document.querySelectorAll('.expedition-card[data-preview]').forEach((card) => {
     card.addEventListener('click', () => {
       lightboxImg.src = card.dataset.preview;
       lightboxImg.alt = card.dataset.caption || 'Screenshot preview';
