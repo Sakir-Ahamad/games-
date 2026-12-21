@@ -958,3 +958,36 @@
     initNavigation();
   });
 })();
+
+
+(() => {
+  const lightbox = document.getElementById('showcaseLightbox');
+  const lightboxImg = document.getElementById('showcaseLightboxImg');
+  const lightboxCaption = document.getElementById('showcaseLightboxCaption');
+  const closeBtn = document.getElementById('showcaseClose');
+  const backdrop = document.getElementById('showcaseBackdrop');
+
+  if (!lightbox || !lightboxImg) return;
+
+  document.querySelectorAll('.showcase-card[data-preview]').forEach((card) => {
+    card.addEventListener('click', () => {
+      lightboxImg.src = card.dataset.preview;
+      lightboxImg.alt = card.dataset.caption || 'Screenshot preview';
+      lightboxCaption.textContent = card.dataset.caption || '';
+      lightbox.classList.add('is-open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    });
+  });
+
+  const closeLightbox = () => {
+    lightbox.classList.remove('is-open');
+    lightbox.setAttribute('aria-hidden', 'true');
+    lightboxImg.src = '';
+  };
+
+  closeBtn?.addEventListener('click', closeLightbox);
+  backdrop?.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeLightbox();
+  });
+})();

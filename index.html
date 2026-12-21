@@ -1111,39 +1111,49 @@
     <div class="toast-message" id="toastMessage">Transmission Successful</div>
   </div>
 
-  <!-- LAST SECTION: AETHERIS SCREENSHOT GALLERY -->
+ <!-- LAST SECTION: LOGIN PAGE CREATED GALLERY -->
     <section class="section showcase-section" id="showcase">
       <div class="container">
         <div class="section-header">
           <div class="section-tag">// 07. VISUAL_CAPTURE</div>
-          <h2 class="section-title">AETHERIS SNAPSHOTS</h2>
-          <p class="section-subtitle">Admin Dashboard, Home, About Us, Services, and Contact views.</p>
+          <h2 class="section-title">LOGIN PAGE CREATED</h2>
+          <p class="section-subtitle">Click any screenshot to inspect full-size — Admin Dashboard, Home, About Us, Services, and Contact views.</p>
         </div>
 
         <div class="showcase-grid">
-          <figure class="cyber-card showcase-card">
-            <img src="assets/aetheris-admin.png" alt="Aetheris Admin Dashboard" class="showcase-img" loading="lazy">
+          <figure class="cyber-card showcase-card" data-preview="assets/aetheris-admin.png" data-caption="Login Page Created — Admin Dashboard">
+            <img src="assets/aetheris-admin.png" alt="Login Page Created Admin Dashboard" class="showcase-img" loading="lazy">
             <figcaption>Admin Dashboard</figcaption>
           </figure>
-          <figure class="cyber-card showcase-card">
-            <img src="assets/aetheris-home.png" alt="Aetheris Home Page" class="showcase-img" loading="lazy">
+          <figure class="cyber-card showcase-card" data-preview="assets/aetheris-home.png" data-caption="Login Page Created — Home Page">
+            <img src="assets/aetheris-home.png" alt="Login Page Created Home Page" class="showcase-img" loading="lazy">
             <figcaption>Home Page</figcaption>
           </figure>
-          <figure class="cyber-card showcase-card">
-            <img src="assets/aetheris-about.png" alt="Aetheris About Us Page" class="showcase-img" loading="lazy">
+          <figure class="cyber-card showcase-card" data-preview="assets/aetheris-about.png" data-caption="Login Page Created — About Us">
+            <img src="assets/aetheris-about.png" alt="Login Page Created About Us Page" class="showcase-img" loading="lazy">
             <figcaption>About Us</figcaption>
           </figure>
-          <figure class="cyber-card showcase-card">
-            <img src="assets/aetheris-services.png" alt="Aetheris Services Page" class="showcase-img" loading="lazy">
+          <figure class="cyber-card showcase-card" data-preview="assets/aetheris-services.png" data-caption="Login Page Created — Services">
+            <img src="assets/aetheris-services.png" alt="Login Page Created Services Page" class="showcase-img" loading="lazy">
             <figcaption>Services</figcaption>
           </figure>
-          <figure class="cyber-card showcase-card">
-            <img src="assets/aetheris-contact.png" alt="Aetheris Contact Us Page" class="showcase-img" loading="lazy">
+          <figure class="cyber-card showcase-card" data-preview="assets/aetheris-contact.png" data-caption="Login Page Created — Contact Us">
+            <img src="assets/aetheris-contact.png" alt="Login Page Created Contact Us Page" class="showcase-img" loading="lazy">
             <figcaption>Contact Us</figcaption>
           </figure>
         </div>
       </div>
     </section>
+
+    <!-- FULLSCREEN PREVIEW MODAL -->
+    <div class="showcase-lightbox" id="showcaseLightbox" aria-hidden="true">
+      <div class="showcase-lightbox-backdrop" id="showcaseBackdrop"></div>
+      <div class="showcase-lightbox-box">
+        <button type="button" class="showcase-close" id="showcaseClose" aria-label="Close preview">&times;</button>
+        <img id="showcaseLightboxImg" src="" alt="Preview">
+        <p id="showcaseLightboxCaption"></p>
+      </div>
+    </div>
 
   <!-- FOOTER -->
   <footer class="cyber-footer">
