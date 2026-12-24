@@ -1,0 +1,713 @@
+/* =========================================================
+   Pixel-Accurate Forest Glassmorphism Login & Registration
+   ========================================================= */
+
+:root {
+  --navy-deep: #132a3e;
+  --navy-ink: #162938;
+  --slate-blue: #244c6e;
+  --mist-blue: #b8d4ea;
+  --mist-light: #eef5fa;
+  --glass-bg: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(205, 228, 244, 0.22) 55%,
+    rgba(184, 212, 234, 0.26) 100%
+  );
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+  --error-ink: #991b1b;
+  --success-ink: #065f46;
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  background-color: var(--navy-deep);
+  color: var(--navy-ink);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Full-Screen Vector Forest Background ---------- */
+.forest-bg {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #b8d4ea 0%, #eef5fa 60%, #244c6e 86%, #132a3e 100%);
+}
+
+.forest-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Subtle top contrast scrim so transparent navbar white links stay sharp */
+.nav-scrim {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  background: linear-gradient(
+    180deg,
+    rgba(19, 42, 62, 0.52) 0%,
+    rgba(19, 42, 62, 0.16) 58%,
+    rgba(19, 42, 62, 0) 100%
+  );
+  pointer-events: none;
+}
+
+/* ---------- Fixed Top Navigation Bar ---------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 20px 8vw;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  z-index: 99;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  letter-spacing: -0.02em;
+  user-select: none;
+  text-shadow: 0 2px 10px rgba(19, 42, 62, 0.35);
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #ffffff;
+  text-decoration: none;
+  margin-left: 38px;
+  text-shadow: 0 1px 8px rgba(19, 42, 62, 0.3);
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 3px;
+  background: #ffffff;
+  border-radius: 5px;
+  transform-origin: right;
+  transform: scaleX(0);
+  transition: transform 0.38s var(--ease-smooth);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  transform-origin: left;
+  transform: scaleX(1);
+}
+
+.btnLogin-popup {
+  width: 130px;
+  height: 48px;
+  background: transparent;
+  border: 2px solid #ffffff;
+  outline: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #ffffff;
+  margin-left: 40px;
+  transition: background-color 0.35s ease, color 0.35s ease, transform 0.2s ease;
+}
+
+.btnLogin-popup:hover {
+  background: #ffffff;
+  color: var(--navy-ink);
+  transform: translateY(-1px);
+}
+
+.btnLogin-popup:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.btnLogin-popup.is-logged-in {
+  width: auto;
+  padding: 0 18px;
+  background: rgba(22, 41, 56, 0.72);
+}
+
+.btnLogin-popup.is-logged-in:hover {
+  background: #ffffff;
+  color: var(--navy-ink);
+}
+
+/* Mobile Menu Button & Drawer */
+.menu-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 6px;
+  background: rgba(19, 42, 62, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.menu-toggle span {
+  width: 22px;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle[aria-expanded="true"] span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.mobile-drawer {
+  display: none;
+  position: absolute;
+  top: 100%;
+  right: 20px;
+  left: 20px;
+  padding: 18px;
+  border-radius: 14px;
+  background: rgba(19, 42, 62, 0.84);
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.28);
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mobile-drawer.open {
+  display: flex;
+}
+
+.mobile-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 10px 12px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.mobile-link:hover,
+.mobile-link.active {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.mobile-login {
+  width: 100%;
+  margin: 6px 0 0;
+}
+
+/* ---------- Modal Backdrop & 3D Perspective Stage ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.32s var(--ease-smooth), visibility 0.32s ease;
+}
+
+.modal-backdrop.active-popup {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.perspective-stage {
+  perspective: 1000px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* ---------- Glassmorphism Modal Wrapper ---------- */
+.wrapper {
+  position: relative;
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  height: 440px;
+  background: var(--glass-bg);
+  border: 2px solid var(--glass-border);
+  border-radius: 20px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--glass-shadow);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transform: perspective(1000px) scale(0.88) rotateY(-8deg);
+  transition:
+    transform 0.42s var(--ease-smooth),
+    height 0.3s ease;
+}
+
+.modal-backdrop.active-popup .wrapper {
+  transform: perspective(1000px) scale(1) rotateY(var(--tilt-y, 0deg)) rotateX(var(--tilt-x, 0deg));
+}
+
+.wrapper.active {
+  height: 520px;
+}
+
+/* Brief 3D perspective swing animation on form switch */
+.wrapper.tilt-to-register {
+  animation: swingRegister 0.52s var(--ease-smooth);
+}
+
+.wrapper.tilt-to-login {
+  animation: swingLogin 0.52s var(--ease-smooth);
+}
+
+@keyframes swingRegister {
+  0% {
+    transform: perspective(1000px) rotateY(0deg) scale(1);
+  }
+  42% {
+    transform: perspective(1000px) rotateY(12deg) scale(0.985);
+  }
+  100% {
+    transform: perspective(1000px) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes swingLogin {
+  0% {
+    transform: perspective(1000px) rotateY(0deg) scale(1);
+  }
+  42% {
+    transform: perspective(1000px) rotateY(-12deg) scale(0.985);
+  }
+  100% {
+    transform: perspective(1000px) rotateY(0deg) scale(1);
+  }
+}
+
+/* Seamless Dark Navy Close (X) Button snapped into top-right corner */
+.icon-close {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 45px;
+  height: 45px;
+  background: var(--navy-ink);
+  color: #ffffff;
+  border: none;
+  border-bottom-left-radius: 18px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color 0.2s ease;
+}
+
+.icon-close:hover {
+  background: #223c52;
+}
+
+.icon-close:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -4px;
+}
+
+/* ---------- Sliding Form Panels ---------- */
+.form-box {
+  width: 100%;
+  padding: 40px;
+}
+
+.form-box.login {
+  transition: transform 0.34s var(--ease-smooth), opacity 0.26s ease;
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.wrapper.active .form-box.login {
+  transform: translateX(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form-box.register {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  transform: translate(100%, -50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.34s var(--ease-smooth), opacity 0.26s ease;
+}
+
+.wrapper.active .form-box.register {
+  transform: translate(0, -50%);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.form-box h2 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--navy-ink);
+  text-align: center;
+  letter-spacing: -0.015em;
+}
+
+/* Status banner inside modal */
+.status-msg {
+  margin-top: 12px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-align: center;
+}
+
+.status-msg.is-success {
+  color: var(--success-ink);
+  background: rgba(209, 250, 229, 0.72);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.status-msg.is-info {
+  color: var(--navy-ink);
+  background: rgba(255, 255, 255, 0.56);
+  border: 1px solid rgba(22, 41, 56, 0.2);
+}
+
+.status-msg.is-error {
+  color: var(--error-ink);
+  background: rgba(254, 226, 226, 0.76);
+  border: 1px solid rgba(220, 38, 38, 0.34);
+}
+
+/* ---------- Floating-Label Underline Inputs ---------- */
+.input-box {
+  position: relative;
+  width: 100%;
+  height: 50px;
+  border-bottom: 2px solid var(--navy-ink);
+  margin: 26px 0 4px;
+  transition: border-color 0.2s ease;
+}
+
+.input-box.has-error {
+  border-bottom-color: var(--error-ink);
+}
+
+.input-box label {
+  position: absolute;
+  top: 50%;
+  left: 4px;
+  transform: translateY(-50%);
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--navy-ink);
+  pointer-events: none;
+  transition: top 0.28s var(--ease-smooth), font-size 0.28s var(--ease-smooth);
+}
+
+.input-box input:focus ~ label,
+.input-box input.has-value ~ label {
+  top: -5px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.input-box input {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--navy-ink);
+  padding: 0 36px 0 4px;
+}
+
+.input-box .icon {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--navy-ink);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.input-box .icon-btn {
+  pointer-events: auto;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 5px;
+  transition: background-color 0.2s ease;
+}
+
+.input-box .icon-btn:hover {
+  background: rgba(22, 41, 56, 0.1);
+}
+
+.icon-btn .lock-open {
+  display: none;
+}
+
+.icon-btn[aria-pressed="true"] .lock-closed {
+  display: none;
+}
+
+.icon-btn[aria-pressed="true"] .lock-open {
+  display: block;
+}
+
+.error-text {
+  min-height: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--error-ink);
+  margin: 2px 0 4px;
+}
+
+.error-text:empty {
+  display: none;
+}
+
+/* ---------- Remember / Forgot / Terms Row ---------- */
+.remember-forgot {
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--navy-ink);
+  margin: 14px 0 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.remember-forgot label {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+}
+
+.remember-forgot label input {
+  accent-color: var(--navy-ink);
+  margin-right: 6px;
+  cursor: pointer;
+}
+
+.remember-forgot a {
+  color: var(--navy-ink);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.remember-forgot a:hover {
+  text-decoration: underline;
+}
+
+.terms-row {
+  margin: 12px 0 4px;
+}
+
+.terms-row + .error-text {
+  margin-bottom: 10px;
+}
+
+/* ---------- Submit Button ---------- */
+.btn {
+  width: 100%;
+  height: 45px;
+  margin-top: 8px;
+  background: var(--navy-ink);
+  border: none;
+  outline: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(19, 42, 62, 0.28);
+  transition: background-color 0.25s ease, transform 0.18s ease;
+}
+
+.btn:hover {
+  background: #223c52;
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* ---------- Footer Switch Text ---------- */
+.login-register {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--navy-ink);
+  text-align: center;
+  margin: 22px 0 4px;
+}
+
+.login-register p a {
+  color: var(--navy-ink);
+  text-decoration: none;
+  font-weight: 600;
+  margin-left: 3px;
+}
+
+.login-register p a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Toast Notification ---------- */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 200;
+  padding: 12px 18px;
+  border-radius: 8px;
+  background: rgba(19, 42, 62, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 500;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3);
+}
+
+.toast[hidden] {
+  display: none;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+  .site-header {
+    padding: 18px 5vw;
+  }
+
+  .nav-link {
+    margin-left: 24px;
+    font-size: 0.98rem;
+  }
+
+  .btnLogin-popup {
+    margin-left: 24px;
+    width: 112px;
+    height: 44px;
+  }
+}
+
+@media (max-width: 740px) {
+  .navigation {
+    display: none;
+  }
+
+  .menu-toggle {
+    display: flex;
+  }
+
+  .logo {
+    font-size: 1.65rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .form-box {
+    padding: 36px 26px 28px;
+  }
+
+  .form-box h2 {
+    font-size: 1.75rem;
+  }
+
+  .remember-forgot {
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+  }
+
+  .toast {
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    text-align: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

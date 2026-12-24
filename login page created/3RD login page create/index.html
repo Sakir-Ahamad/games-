@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Logo — Login &amp; Registration</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Full-screen stylized vector forest & stag background (crisp at all sizes) -->
+    <div class="forest-bg" aria-hidden="true">
+      <svg
+        class="forest-svg"
+        viewBox="0 0 1440 900"
+        preserveAspectRatio="xMidYMax slice"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <!-- Icy mist blue sky -->
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#b8d4ea" />
+            <stop offset="38%" stop-color="#d5e7f4" />
+            <stop offset="72%" stop-color="#eef5fa" />
+            <stop offset="100%" stop-color="#c3dced" />
+          </linearGradient>
+
+          <!-- Soft atmospheric light behind center modal -->
+          <radialGradient id="mistGlow" cx="50%" cy="46%" r="44%">
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.78" />
+            <stop offset="55%" stop-color="#eef5fa" stop-opacity="0.32" />
+            <stop offset="100%" stop-color="#b8d4ea" stop-opacity="0" />
+          </radialGradient>
+
+          <!-- Valley fog layers -->
+          <linearGradient id="fogLayer1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#eef5fa" stop-opacity="0" />
+            <stop offset="52%" stop-color="#eef5fa" stop-opacity="0.48" />
+            <stop offset="100%" stop-color="#b8d4ea" stop-opacity="0.18" />
+          </linearGradient>
+
+          <linearGradient id="fogLayer2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#d8e9f5" stop-opacity="0" />
+            <stop offset="65%" stop-color="#d8e9f5" stop-opacity="0.34" />
+            <stop offset="100%" stop-color="#244c6e" stop-opacity="0.06" />
+          </linearGradient>
+
+          <!-- Layered mountain & forest gradients -->
+          <linearGradient id="mountainFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#a6c6de" />
+            <stop offset="100%" stop-color="#c8dfef" />
+          </linearGradient>
+
+          <linearGradient id="mountainMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6b96b8" />
+            <stop offset="100%" stop-color="#a9c9e0" />
+          </linearGradient>
+
+          <linearGradient id="forestSlate" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#244c6e" />
+            <stop offset="100%" stop-color="#356184" />
+          </linearGradient>
+
+          <linearGradient id="forestNavy" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#183650" />
+            <stop offset="100%" stop-color="#132a3e" />
+          </linearGradient>
+
+          <!-- Reusable crisp pine tree silhouette -->
+          <g id="pineTall">
+            <polygon points="0,-195 -18,-152 -8,-152 -28,-112 -14,-112 -38,-70 -19,-70 -48,-24 -23,-24 -56,28 -26,28 -64,86 -8,86 -8,140 8,140 8,86 64,86 26,28 56,28 23,-24 48,-24 19,-70 38,-70 14,-112 28,-112 8,-152 18,-152" />
+          </g>
+          <g id="pineSlim">
+            <polygon points="0,-165 -14,-128 -6,-128 -22,-92 -10,-92 -30,-54 -14,-54 -38,-14 -18,-14 -44,28 -18,28 -50,74 -6,74 -6,120 6,120 6,74 50,74 18,28 44,28 18,-14 38,-14 14,-54 30,-54 10,-92 22,-92 6,-128 14,-128" />
+          </g>
+        </defs>
+
+        <!-- Sky & ambient glow -->
+        <rect width="1440" height="900" fill="url(#skyGrad)" />
+        <ellipse cx="720" cy="400" rx="680" ry="380" fill="url(#mistGlow)" />
+
+        <!-- Subtle distant atmospheric streaks -->
+        <g fill="#eef5fa" opacity="0.52">
+          <path d="M90 250 Q280 232 480 248 Q310 264 90 250 Z" />
+          <path d="M930 220 Q1140 202 1350 224 Q1120 242 930 220 Z" />
+          <path d="M180 318 Q360 302 560 316 Q370 330 180 318 Z" />
+          <path d="M880 304 Q1080 288 1280 306 Q1070 322 880 304 Z" />
+        </g>
+
+        <!-- Delicate sky sparkles -->
+        <g fill="#ffffff" opacity="0.65">
+          <circle cx="245" cy="148" r="2.1" />
+          <circle cx="385" cy="112" r="1.4" />
+          <circle cx="520" cy="172" r="1.6" />
+          <circle cx="918" cy="128" r="1.8" />
+          <circle cx="1064" cy="166" r="2.2" />
+          <circle cx="1215" cy="118" r="1.5" />
+          <circle cx="1310" cy="194" r="1.3" />
+        </g>
+
+        <!-- Far misty mountain range -->
+        <path
+          d="M0 540 L150 478 L285 512 L430 436 L585 504 L725 462 L875 510 L1020 426 L1185 498 L1310 458 L1440 518 L1440 900 L0 900 Z"
+          fill="url(#mountainFar)"
+        />
+
+        <!-- Soft mist band 1 -->
+        <rect x="0" y="455" width="1440" height="210" fill="url(#fogLayer1)" />
+
+        <!-- Distant pale slate treeline -->
+        <g fill="#8ab0cc" opacity="0.72">
+          <use href="#pineSlim" transform="translate(88, 608) scale(0.55)" />
+          <use href="#pineTall" transform="translate(154, 604) scale(0.62)" />
+          <use href="#pineSlim" transform="translate(222, 622) scale(0.48)" />
+          <use href="#pineSlim" transform="translate(310, 628) scale(0.44)" />
+          <use href="#pineTall" transform="translate(382, 636) scale(0.38)" />
+          <use href="#pineSlim" transform="translate(462, 646) scale(0.32)" />
+          <use href="#pineSlim" transform="translate(972, 640) scale(0.34)" />
+          <use href="#pineTall" transform="translate(1048, 632) scale(0.40)" />
+          <use href="#pineSlim" transform="translate(1130, 616) scale(0.52)" />
+          <use href="#pineTall" transform="translate(1204, 604) scale(0.60)" />
+          <use href="#pineSlim" transform="translate(1288, 612) scale(0.54)" />
+          <use href="#pineTall" transform="translate(1366, 600) scale(0.64)" />
+        </g>
+
+        <!-- Mid mountain ridge -->
+        <path
+          d="M0 606 Q190 546 375 596 T740 622 T1105 588 T1440 548 L1440 900 L0 900 Z"
+          fill="url(#mountainMid)"
+        />
+
+        <!-- Soft mist band 2 -->
+        <rect x="0" y="545" width="1440" height="205" fill="url(#fogLayer2)" />
+
+        <!-- Slate blue (#244c6e) forest layer -->
+        <g fill="url(#forestSlate)">
+          <path d="M0 688 Q210 618 430 676 T890 704 T1440 612 L1440 900 L0 900 Z" />
+          <use href="#pineTall" transform="translate(64, 638) scale(0.95)" />
+          <use href="#pineSlim" transform="translate(148, 650) scale(0.82)" />
+          <use href="#pineTall" transform="translate(216, 666) scale(0.64)" />
+          <use href="#pineSlim" transform="translate(278, 684) scale(0.48)" />
+          <use href="#pineSlim" transform="translate(502, 718) scale(0.32)" />
+          <use href="#pineTall" transform="translate(548, 722) scale(0.28)" />
+          <use href="#pineSlim" transform="translate(888, 714) scale(0.32)" />
+          <use href="#pineTall" transform="translate(944, 704) scale(0.40)" />
+          <use href="#pineSlim" transform="translate(1012, 688) scale(0.52)" />
+          <use href="#pineTall" transform="translate(1110, 668) scale(0.70)" />
+          <use href="#pineSlim" transform="translate(1196, 650) scale(0.88)" />
+          <use href="#pineTall" transform="translate(1284, 638) scale(0.96)" />
+          <use href="#pineSlim" transform="translate(1368, 628) scale(1.04)" />
+        </g>
+
+        <!-- Low valley mist hugging the dark hills -->
+        <ellipse cx="735" cy="744" rx="540" ry="72" fill="#d8e9f5" opacity="0.26" />
+
+        <!-- Dark navy (#132a3e) framing foreground pines -->
+        <g fill="url(#forestNavy)">
+          <use href="#pineTall" transform="translate(18, 620) scale(1.48)" />
+          <use href="#pineSlim" transform="translate(112, 662) scale(1.16)" />
+          <use href="#pineTall" transform="translate(198, 704) scale(0.84)" />
+          <use href="#pineSlim" transform="translate(1238, 696) scale(0.92)" />
+          <use href="#pineTall" transform="translate(1328, 656) scale(1.22)" />
+          <use href="#pineTall" transform="translate(1426, 610) scale(1.52)" />
+        </g>
+
+        <!-- Foreground rolling hill (#132a3e) -->
+        <path
+          d="M0 726 C180 698 340 718 520 770 C690 818 850 828 1030 784 C1190 744 1320 712 1440 720 L1440 900 L0 900 Z"
+          fill="#132a3e"
+        />
+
+        <!-- Graceful stag / deer silhouette on the lower-left hill -->
+        <g
+          fill="#132a3e"
+          transform="translate(262, 594) scale(0.95)"
+        >
+          <!-- Antlers -->
+          <path
+            d="M112 22 C108 8 100 -4 88 -12 C96 -10 104 -3 109 6 C110 -4 114 -14 120 -20 C118 -9 116 0 116 10 C123 2 130 -6 138 -9 C130 -2 123 6 118 16 Z"
+          />
+          <path
+            d="M121 20 C126 6 136 -6 150 -14 C142 -4 135 5 130 14 C139 9 148 6 156 5 C146 11 136 16 128 24 C136 22 144 21 151 22 C141 25 132 27 124 30 Z"
+          />
+          <!-- Ears -->
+          <path d="M104 28 C96 22 92 20 88 22 C93 27 98 31 103 33 Z" />
+          <path d="M114 27 C114 20 116 17 118 15 C120 20 120 25 118 29 Z" />
+          <!-- Body, head, neck, tail & legs -->
+          <path
+            d="M126 30
+               C133 34 140 42 142 46
+               C143 49 139 53 133 54
+               C126 55 121 53 118 57
+               C116 62 117 72 119 82
+               C121 94 114 108 104 116
+               C96 122 86 125 76 126
+               L80 156 L86 184 L82 186 L74 156 L66 130
+               C58 130 48 128 40 124
+               L42 152 L39 184 L34 185 L34 150 L28 124
+               C21 134 16 146 15 162
+               L18 186 L12 187 L6 160 C6 144 10 130 14 118
+               C6 114 2 108 0 100
+               C2 96 6 95 9 98
+               C14 88 24 82 40 82
+               C56 82 70 84 82 81
+               C90 79 96 71 100 58
+               C102 48 103 38 104 31
+               C109 27 118 26 126 30 Z"
+          />
+          <!-- Front back-leg for clean four-legged silhouette -->
+          <path d="M92 120 L98 152 L106 182 L101 184 L91 154 L84 124 Z" />
+          <path d="M26 122 L28 152 L28 185 L23 185 L20 150 L18 122 Z" />
+        </g>
+
+        <!-- Subtle grass tufts on foreground hill -->
+        <g stroke="#132a3e" stroke-width="2.2" fill="none" stroke-linecap="round">
+          <path d="M210 718 L205 704 M214 718 L216 700 M220 719 L228 706" />
+          <path d="M286 720 L282 706 M291 720 L294 704 M296 721 L304 709" />
+          <path d="M405 740 L402 726 M410 741 L414 723 M416 742 L423 730" />
+          <path d="M465 756 L461 744 M471 757 L474 740" />
+          <path d="M1080 770 L1076 756 M1085 768 L1089 752 M1091 766 L1098 756" />
+          <path d="M1196 742 L1193 726 M1202 741 L1207 724" />
+        </g>
+      </svg>
+
+      <!-- Subtle top gradient so transparent navbar links stay razor-sharp -->
+      <div class="nav-scrim"></div>
+    </div>
+
+    <!-- Fixed Top Navigation Bar -->
+    <header class="site-header">
+      <a href="#home" class="logo" data-nav="home">Logo</a>
+
+      <nav class="navigation" aria-label="Primary navigation">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#about" class="nav-link" data-nav="about">About</a>
+        <a href="#services" class="nav-link" data-nav="services">Services</a>
+        <a href="#contact" class="nav-link" data-nav="contact">Contact</a>
+        <button
+          type="button"
+          class="btnLogin-popup"
+          id="btnOpenModal"
+          aria-haspopup="dialog"
+          aria-controls="authModal"
+          aria-expanded="false"
+        >
+          Login
+        </button>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <!-- Mobile navigation drawer -->
+      <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+        <a href="#home" class="mobile-link active" data-nav="home">Home</a>
+        <a href="#about" class="mobile-link" data-nav="about">About</a>
+        <a href="#services" class="mobile-link" data-nav="services">Services</a>
+        <a href="#contact" class="mobile-link" data-nav="contact">Contact</a>
+        <button type="button" class="btnLogin-popup mobile-login" id="mobileOpenModal">
+          Login
+        </button>
+      </div>
+    </header>
+
+    <!-- Centered Glassmorphism Modal System -->
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+      <div class="perspective-stage" id="perspectiveStage">
+        <div
+          class="wrapper"
+          id="authModal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="loginTitle"
+        >
+          <!-- Seamless dark square close button snapped into top-right corner -->
+          <button
+            type="button"
+            class="icon-close"
+            id="btnCloseModal"
+            aria-label="Close modal"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="20"
+              height="20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+
+          <!-- Login Form View -->
+          <section class="form-box login" id="loginBox" aria-labelledby="loginTitle">
+            <h2 id="loginTitle">Login</h2>
+            <p class="status-msg" id="loginStatus" role="alert" hidden></p>
+
+            <form id="loginForm" novalidate>
+              <div class="input-box">
+                <input
+                  type="email"
+                  id="loginEmail"
+                  name="email"
+                  autocomplete="email"
+                  required
+                />
+                <label for="loginEmail">Email</label>
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z" />
+                  </svg>
+                </span>
+              </div>
+              <p class="error-text" id="loginEmailError"></p>
+
+              <div class="input-box">
+                <input
+                  type="password"
+                  id="loginPassword"
+                  name="password"
+                  autocomplete="current-password"
+                  required
+                />
+                <label for="loginPassword">Password</label>
+                <button
+                  type="button"
+                  class="icon icon-btn"
+                  data-toggle-password="loginPassword"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg class="lock-closed" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2Zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2ZM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9Z" />
+                  </svg>
+                  <svg class="lock-open" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5a5 5 0 0 0-4.9 4h2.06A3 3 0 0 1 12 3c1.66 0 3 1.34 3 3v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2Zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2Z" />
+                  </svg>
+                </button>
+              </div>
+              <p class="error-text" id="loginPasswordError"></p>
+
+              <div class="remember-forgot">
+                <label>
+                  <input type="checkbox" id="rememberMe" />
+                  Remember me
+                </label>
+                <a href="#forgot" id="forgotLink">Forgot Password?</a>
+              </div>
+
+              <button type="submit" class="btn">Login</button>
+
+              <div class="login-register">
+                <p>
+                  Don't have an account?
+                  <a href="#register" class="register-link" id="registerLink">Register</a>
+                </p>
+              </div>
+            </form>
+          </section>
+
+          <!-- Registration Form View -->
+          <section
+            class="form-box register"
+            id="registerBox"
+            aria-labelledby="registerTitle"
+            aria-hidden="true"
+          >
+            <h2 id="registerTitle">Registration</h2>
+            <p class="status-msg" id="registerStatus" role="alert" hidden></p>
+
+            <form id="registerForm" novalidate>
+              <div class="input-box">
+                <input
+                  type="text"
+                  id="registerUsername"
+                  name="username"
+                  autocomplete="username"
+                  required
+                />
+                <label for="registerUsername">Username</label>
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5Zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5Z" />
+                  </svg>
+                </span>
+              </div>
+              <p class="error-text" id="registerUsernameError"></p>
+
+              <div class="input-box">
+                <input
+                  type="email"
+                  id="registerEmail"
+                  name="email"
+                  autocomplete="email"
+                  required
+                />
+                <label for="registerEmail">Email</label>
+                <span class="icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z" />
+                  </svg>
+                </span>
+              </div>
+              <p class="error-text" id="registerEmailError"></p>
+
+              <div class="input-box">
+                <input
+                  type="password"
+                  id="registerPassword"
+                  name="password"
+                  autocomplete="new-password"
+                  required
+                />
+                <label for="registerPassword">Password</label>
+                <button
+                  type="button"
+                  class="icon icon-btn"
+                  data-toggle-password="registerPassword"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg class="lock-closed" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2Zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2ZM9 8V6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9Z" />
+                  </svg>
+                  <svg class="lock-open" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5a5 5 0 0 0-4.9 4h2.06A3 3 0 0 1 12 3c1.66 0 3 1.34 3 3v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2Zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2Z" />
+                  </svg>
+                </button>
+              </div>
+              <p class="error-text" id="registerPasswordError"></p>
+
+              <div class="remember-forgot terms-row">
+                <label>
+                  <input type="checkbox" id="agreeTerms" />
+                  I agree to the terms &amp; conditions
+                </label>
+              </div>
+              <p class="error-text" id="agreeTermsError"></p>
+
+              <button type="submit" class="btn">Register</button>
+
+              <div class="login-register">
+                <p>
+                  Already have an account?
+                  <a href="#login" class="login-link" id="loginLink">Login</a>
+                </p>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- Clean notification toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
