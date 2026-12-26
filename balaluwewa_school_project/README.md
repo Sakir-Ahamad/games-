@@ -1,4 +1,4 @@
-# Balauwewa Muslim Maha Vidyalayam — School Portal & MIS
+# A/ Balaluwewa Muslim Maha Vidhyalayam — School Portal & MIS
 
 A full-stack, responsive school portal and database management system built with **React.js (Vite)** on the frontend and **Node.js + Express.js + PostgreSQL** (with JWT role-based authentication and a zero-setup demo store fallback) on the backend.
 

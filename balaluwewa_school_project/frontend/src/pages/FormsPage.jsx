@@ -274,7 +274,7 @@ export default function FormsPage({ notify, onOpenLogin }) {
             <>
               <div className="gform-question">
                 <label className="field-label">Residential Address</label>
-                <textarea className="textarea" value={studentForm.address} onChange={(e) => updateStudent("address", e.target.value)} placeholder="Street address, Balauwewa" />
+                <textarea className="textarea" value={studentForm.address} onChange={(e) => updateStudent("address", e.target.value)} placeholder="Street address, Balaluwewa" />
               </div>
               <div className="gform-question">
                 <label className="field-label">Sports House</label>
@@ -366,7 +366,7 @@ export default function FormsPage({ notify, onOpenLogin }) {
             <>
               <div className="gform-question">
                 <label className="field-label">Residential Address</label>
-                <textarea className="textarea" value={teacherForm.address} onChange={(e) => updateTeacher("address", e.target.value)} placeholder="Street address, Balauwewa" />
+                <textarea className="textarea" value={teacherForm.address} onChange={(e) => updateTeacher("address", e.target.value)} placeholder="Street address, Balaluwewa" />
               </div>
               <div className="gform-question">
                 <label className="field-label">Subjects Taught <span className="req">*</span></label>

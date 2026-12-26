@@ -63,7 +63,7 @@ export default function HomePage({ onNavigate, onOpenLogin }) {
             <span className="badge badge-gold">
               <Sparkles size={13} /> Official School Portal &amp; MIS
             </span>
-            <h1 className="hero-title">Balauwewa Muslim Maha Vidyalayam</h1>
+            <h1 className="hero-title">A/ Balaluwewa Muslim Maha Vidhyalayam</h1>
             <p className="hero-desc">
               Nurturing knowledge, character, and excellence from Grade 1 to Grade 13.
               Explore class teachers, academic directories, annual sports meets, special

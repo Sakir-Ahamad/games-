@@ -97,7 +97,7 @@ export default function ProfileModal({ target, onClose }) {
                   <Phone size={15} color="#0f4c3a" /> <strong>Parent Phone:</strong> {profile.parentPhone}
                 </div>
                 <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-                  <MapPin size={15} color="#0f4c3a" /> <strong>Address:</strong> {profile.address || "Balauwewa"}
+                  <MapPin size={15} color="#0f4c3a" /> <strong>Address:</strong> {profile.address || "Balaluwewa"}
                 </div>
               </div>
 

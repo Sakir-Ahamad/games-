@@ -46,7 +46,7 @@ export default function Navbar({ activePage, onNavigate, onOpenLogin }) {
               <GraduationCap size={23} />
             </span>
             <span>
-              <span className="brand-name">Balauwewa Muslim Maha Vidyalayam</span>
+              <span className="brand-name">A/ Balaluwewa Muslim Maha Vidhyalayam</span>
               <span className="brand-sub">Est. Heritage Portal • Grades 1–13</span>
             </span>
           </button>

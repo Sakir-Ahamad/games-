@@ -60,7 +60,7 @@ export default function EventsPage({ notify }) {
           <h1 className="page-title">Events, Special Functions &amp; Sports Meet</h1>
           <p className="page-subtitle">
             Stay up to date with annual celebrations, inter-house athletics, and official
-            announcements from Balauwewa Muslim Maha Vidyalayam.
+            announcements from A/ Balaluwewa Muslim Maha Vidhyalayam.
           </p>
         </div>
 

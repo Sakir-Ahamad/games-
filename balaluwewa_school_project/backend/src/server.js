@@ -23,7 +23,7 @@ app.use(express.json());
 app.get("/api/health", (_req, res) => {
   res.json({
     status: "ok",
-    school: "Balauwewa Muslim Maha Vidyalayam",
+    school: "A/ Balaluwewa Muslim Maha Vidhyalayam",
     dataSource: store.getMode(),
     timestamp: new Date().toISOString(),
   });

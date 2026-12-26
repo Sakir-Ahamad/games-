@@ -80,14 +80,14 @@ export default function App() {
         <div className="container footer-inner">
           <div>
             <strong style={{ color: "#fff", fontFamily: "var(--font-serif)" }}>
-              Balauwewa Muslim Maha Vidyalayam
+              A/ Balaluwewa Muslim Maha Vidhyalayam
             </strong>
             <div style={{ fontSize: "0.8rem", marginTop: 2 }}>
               Grades 1–13 • React.js (Vite) • Node.js • Express.js • PostgreSQL
             </div>
           </div>
           <div style={{ fontSize: "0.8rem", opacity: 0.78 }}>
-            © 2026 Balauwewa Muslim Maha Vidyalayam School Management Portal
+            © 2026 A/ Balaluwewa Muslim Maha Vidhyalayam School Management Portal
           </div>
         </div>
       </footer>

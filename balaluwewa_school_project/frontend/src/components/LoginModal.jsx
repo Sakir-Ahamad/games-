@@ -66,7 +66,7 @@ export default function LoginModal({ open, onClose, onSuccess }) {
               Portal Login
             </h2>
             <p style={{ fontSize: "0.84rem", opacity: 0.85, marginTop: 2 }}>
-              Balauwewa Muslim Maha Vidyalayam
+              A/ Balaluwewa Muslim Maha Vidhyalayam
             </p>
           </div>
           <button type="button" className="icon-close-light" onClick={onClose} aria-label="Close login">

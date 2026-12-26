@@ -90,7 +90,7 @@ function PrincipalDashboard({ onNavigate, onOpenProfile, notify }) {
           <span className="eyebrow eyebrow-gold">Principal Office • Data Source: {stats?.dataSource || "loading"}</span>
           <h1 className="page-title">School Overview &amp; Administration</h1>
           <p className="page-subtitle">
-            Full management view for Balauwewa Muslim Maha Vidyalayam across Grades 1–13.
+            Full management view for A/ Balaluwewa Muslim Maha Vidhyalayam across Grades 1–13.
           </p>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>

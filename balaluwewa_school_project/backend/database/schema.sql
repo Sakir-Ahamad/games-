@@ -1,5 +1,5 @@
 -- =====================================================================
--- Balauwewa Muslim Maha Vidyalayam — PostgreSQL Database Schema
+-- A/ Balaluwewa Muslim Maha Vidhyalayam — PostgreSQL Database Schema
 -- =====================================================================
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";

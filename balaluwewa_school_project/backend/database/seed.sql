@@ -1,5 +1,5 @@
 -- =====================================================================
--- Balauwewa Muslim Maha Vidyalayam — Sample PostgreSQL Seed Data
+-- A/ Balaluwewa Muslim Maha Vidhyalayam — Sample PostgreSQL Seed Data
 -- Run via `npm run db:init` (hashes passwords cleanly in database/init.js)
 -- =====================================================================
 
@@ -27,5 +27,5 @@ INSERT INTO events (title, category, event_date, venue, description, featured, c
   ('Meelad-un-Nabi Cultural Day', 'function', '2026-09-05', 'Auditorium Courtyard', 'Qira''ath, nasheed, essay competitions, and community gathering led by students and teachers.', TRUE, 'Principal Office'),
   ('Term 2 Examination Timetable Released', 'announcement', '2026-08-10', 'All Classrooms (Grades 1–13)', 'Term 2 assessments begin on 17 August. Students are requested to bring valid school IDs and required stationery.', FALSE, 'Principal Office'),
   ('Parent–Teacher Academic Review Day', 'announcement', '2026-08-29', 'Respective Grade Rooms', 'Parents of Grades 1–13 are warmly invited to discuss Term 2 progress reports with class teachers from 8:30 AM to 12:30 PM.', FALSE, 'Principal Office'),
-  ('District Cricket & Netball Qualifiers', 'sports', '2026-10-12', 'Balauwewa Ground', 'Under-17 Cricket and Under-19 Netball squads represent Balauwewa Muslim Maha Vidyalayam at the zonal championship.', FALSE, 'Sports Department')
+  ('District Cricket & Netball Qualifiers', 'sports', '2026-10-12', 'Balaluwewa Ground', 'Under-17 Cricket and Under-19 Netball squads represent A/ Balaluwewa Muslim Maha Vidhyalayam at the zonal championship.', FALSE, 'Sports Department')
 ON CONFLICT DO NOTHING;
