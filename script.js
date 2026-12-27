@@ -964,30 +964,67 @@
   const lightbox = document.getElementById('showcaseLightbox');
   const lightboxImg = document.getElementById('showcaseLightboxImg');
   const lightboxCaption = document.getElementById('showcaseLightboxCaption');
+  const counterEl = document.getElementById('showcaseCounter');
   const closeBtn = document.getElementById('showcaseClose');
+  const prevBtn = document.getElementById('showcasePrev');
+  const nextBtn = document.getElementById('showcaseNext');
   const backdrop = document.getElementById('showcaseBackdrop');
 
   if (!lightbox || !lightboxImg) return;
 
- document.querySelectorAll('.expedition-card[data-preview]').forEach((card) => {
-    card.addEventListener('click', () => {
-      lightboxImg.src = card.dataset.preview;
-      lightboxImg.alt = card.dataset.caption || 'Screenshot preview';
-      lightboxCaption.textContent = card.dataset.caption || '';
-      lightbox.classList.add('is-open');
-      lightbox.setAttribute('aria-hidden', 'false');
-    });
-  });
+  let activeCards = [];
+  let currentIndex = 0;
+
+  const renderSlide = (index) => {
+    if (!activeCards.length) return;
+    currentIndex = (index + activeCards.length) % activeCards.length;
+    const card = activeCards[currentIndex];
+    lightboxImg.src = card.dataset.preview;
+    lightboxImg.alt = card.dataset.caption || 'Screenshot preview';
+    lightboxCaption.textContent = card.dataset.caption || '';
+    if (counterEl) {
+      counterEl.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(activeCards.length).padStart(2, '0')}`;
+    }
+  };
+
+  const openLightbox = (card) => {
+    const grid = card.closest('.expedition-grid');
+    activeCards = grid
+      ? Array.from(grid.querySelectorAll('.expedition-card[data-preview]'))
+      : Array.from(document.querySelectorAll('.expedition-card[data-preview]'));
+    const startIndex = Math.max(0, activeCards.indexOf(card));
+    renderSlide(startIndex);
+    lightbox.classList.add('is-open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
 
   const closeLightbox = () => {
+    if (!lightbox.classList.contains('is-open')) return;
     lightbox.classList.remove('is-open');
     lightbox.setAttribute('aria-hidden', 'true');
     lightboxImg.src = '';
+    document.body.style.overflow = '';
   };
 
+  document.querySelectorAll('.expedition-card[data-preview]').forEach((card) => {
+    card.addEventListener('click', () => openLightbox(card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(card);
+      }
+    });
+  });
+
+  prevBtn?.addEventListener('click', () => renderSlide(currentIndex - 1));
+  nextBtn?.addEventListener('click', () => renderSlide(currentIndex + 1));
   closeBtn?.addEventListener('click', closeLightbox);
   backdrop?.addEventListener('click', closeLightbox);
   document.addEventListener('keydown', (e) => {
+    if (!lightbox.classList.contains('is-open')) return;
     if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') renderSlide(currentIndex - 1);
+    if (e.key === 'ArrowRight') renderSlide(currentIndex + 1);
   });
 })();
