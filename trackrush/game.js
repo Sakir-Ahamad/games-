@@ -5,6 +5,7 @@
     highScore: "trackrush_high_score",
     totalCoins: "trackrush_total_coins",
     muted: "trackrush_muted",
+    touchPad: "trackrush_touch_pad",
   };
 
   // DOM Elements
@@ -17,6 +18,13 @@
   const hudSpeed = document.getElementById("hudSpeed");
   const muteBtn = document.getElementById("muteBtn");
   const pauseBtn = document.getElementById("pauseBtn");
+  const touchPadBtn = document.getElementById("touchPadBtn");
+  const touchControls = document.getElementById("touchControls");
+  const tcLeft = document.getElementById("tcLeft");
+  const tcRight = document.getElementById("tcRight");
+  const tcJump = document.getElementById("tcJump");
+  const tcSlide = document.getElementById("tcSlide");
+  const gameOverBadge = document.getElementById("gameOverBadge");
 
   const startOverlay = document.getElementById("startOverlay");
   const pauseOverlay = document.getElementById("pauseOverlay");
@@ -140,11 +148,19 @@
   let score = 0;
   let runCoins = 0;
   let distance = 0;
-  let baseSpeed = 0.56; // Z-units per second
+  let baseSpeed = 0.4; // ~30% gentler starting speed (Z-units per second)
   let speedMultiplier = 1.0;
-  let nextSpawnDist = 0.55;
+  let nextSpawnDist = 0.78;
   let lastTime = 0;
   let shakeTimer = 0;
+  let graceTimer = 0; // 0.8s spawn grace / invulnerability window
+  let crashFlash = 0;
+  let showTouchPad = localStorage.getItem(STORAGE_KEYS.touchPad) === "true";
+
+  // 120ms input buffer for responsive mid-air / mid-slide swipes
+  let bufferedAction = null; // "jump" | "slide" | "left" | "right"
+  let bufferTimer = 0;
+  const BUFFER_WINDOW = 0.12;
 
   const player = {
     targetLane: 0, // -1, 0, 1
@@ -226,16 +242,22 @@
     startTotalCoins.textContent = totalCoins.toLocaleString();
     muteBtn.classList.toggle("is-muted", sfx.muted);
     muteBtn.setAttribute("aria-label", sfx.muted ? "Unmute sound" : "Mute sound");
+    touchPadBtn.classList.toggle("is-active", showTouchPad);
+    touchControls.hidden = !(showTouchPad && state === "playing");
   }
 
   function resetRun() {
     score = 0;
     runCoins = 0;
     distance = 0;
-    baseSpeed = 0.58;
+    baseSpeed = 0.4;
     speedMultiplier = 1.0;
-    nextSpawnDist = 0.62;
+    nextSpawnDist = 0.78;
     shakeTimer = 0;
+    graceTimer = 0.8;
+    crashFlash = 0;
+    bufferedAction = null;
+    bufferTimer = 0;
 
     player.targetLane = 0;
     player.laneX = 0;
@@ -267,6 +289,7 @@
     pauseOverlay.hidden = true;
     gameOverOverlay.hidden = true;
     hud.hidden = false;
+    updateStoredUI();
     lastTime = performance.now();
   }
 
@@ -274,19 +297,23 @@
     if (state !== "playing") return;
     state = "paused";
     pauseOverlay.hidden = false;
+    updateStoredUI();
   }
 
   function resumeGame() {
     if (state !== "paused") return;
     state = "playing";
     pauseOverlay.hidden = true;
+    updateStoredUI();
     lastTime = performance.now();
   }
 
-  function triggerGameOver() {
+  function triggerGameOver(reason = "CRASHED!") {
     state = "gameover";
     shakeTimer = 0.35;
+    crashFlash = 0.32;
     sfx.playCrash();
+    gameOverBadge.textContent = reason;
 
     const final = Math.floor(score);
     const isNewBest = final > highScore;
@@ -310,6 +337,11 @@
   }
 
   /* ==================== Player Actions ==================== */
+  function queueAction(action) {
+    bufferedAction = action;
+    bufferTimer = BUFFER_WINDOW;
+  }
+
   function moveLane(dir) {
     if (state !== "playing") return;
     const next = Math.max(-1, Math.min(1, player.targetLane + dir));
@@ -326,19 +358,29 @@
       player.vy = 2.85;
       player.sliding = false;
       player.slideTimer = 0;
+      bufferedAction = null;
       sfx.playJump();
+    } else {
+      queueAction("jump");
     }
   }
 
   function slide() {
     if (state !== "playing") return;
     if (player.jumping) {
-      // Fast-fall slam into slide
-      player.vy = Math.min(player.vy, -3.6);
+      // Fast-fall slam + buffer slide on landing
+      player.vy = Math.min(player.vy, -3.8);
+      queueAction("slide");
+      return;
     }
-    player.sliding = true;
-    player.slideTimer = 0.62;
-    sfx.playLane();
+    if (!player.sliding) {
+      player.sliding = true;
+      player.slideTimer = 0.62;
+      bufferedAction = null;
+      sfx.playLane();
+    } else {
+      queueAction("slide");
+    }
   }
 
   /* ==================== Spawning (Guaranteed >= 1 Safe Lane) ==================== */
@@ -454,19 +496,32 @@
     if (shakeTimer > 0) {
       shakeTimer = Math.max(0, shakeTimer - dt);
     }
+    if (crashFlash > 0) {
+      crashFlash = Math.max(0, crashFlash - dt);
+    }
 
     if (state !== "playing") return;
 
-    // Gradual speed progression
-    speedMultiplier = Math.min(2.65, 1.0 + distance * 0.032);
+    if (graceTimer > 0) {
+      graceTimer = Math.max(0, graceTimer - dt);
+    }
+
+    // Gradual speed progression capped cleanly at 2.15x
+    speedMultiplier = Math.min(2.15, 1.0 + distance * 0.018);
     const worldSpeed = baseSpeed * speedMultiplier;
 
     distance += worldSpeed * dt;
-    score += worldSpeed * dt * 120;
+    score += worldSpeed * dt * 135;
 
     // Smooth lane lerp
-    player.laneX += (player.targetLane - player.laneX) * Math.min(1, dt * 15);
-    player.runPhase += dt * (11 + speedMultiplier * 4.5);
+    player.laneX += (player.targetLane - player.laneX) * Math.min(1, dt * 16);
+    player.runPhase += dt * (10 + speedMultiplier * 4.2);
+
+    // Input buffer decay
+    if (bufferTimer > 0) {
+      bufferTimer -= dt;
+      if (bufferTimer <= 0) bufferedAction = null;
+    }
 
     // Jump physics
     if (player.jumping) {
@@ -476,6 +531,8 @@
         player.y = 0;
         player.vy = 0;
         player.jumping = false;
+        if (bufferedAction === "jump") jump();
+        else if (bufferedAction === "slide") slide();
       }
     }
 
@@ -485,6 +542,8 @@
       if (player.slideTimer <= 0) {
         player.sliding = false;
         player.slideTimer = 0;
+        if (bufferedAction === "jump") jump();
+        else if (bufferedAction === "slide") slide();
       }
     }
 
@@ -496,11 +555,11 @@
       }
     }
 
-    // Spawn waves fairly
+    // Spawn waves with generous minimum safe reaction spacing
     nextSpawnDist -= worldSpeed * dt;
     if (nextSpawnDist <= 0) {
       spawnWave();
-      nextSpawnDist = Math.max(0.38, 0.64 - (speedMultiplier - 1) * 0.11);
+      nextSpawnDist = Math.max(0.56, 0.86 - (speedMultiplier - 1) * 0.16);
     }
 
     // Update coins & pickup check
@@ -508,10 +567,10 @@
       c.z -= worldSpeed * dt;
       c.spin += dt * 7;
 
-      if (!c.collected && Math.abs(c.z - PLAYER_Z) < 0.055) {
+      if (!c.collected && Math.abs(c.z - PLAYER_Z) < 0.065) {
         const laneDiff = Math.abs(c.lane - player.laneX);
         const yDiff = Math.abs(c.y - (player.y + (player.sliding ? 0.12 : 0.25)));
-        if (laneDiff < 0.48 && yDiff < 0.42) {
+        if (laneDiff < 0.52 && yDiff < 0.45) {
           c.collected = true;
           runCoins += 1;
           score += 25;
@@ -523,27 +582,29 @@
     }
     coins = coins.filter((c) => !c.collected && c.z > -0.12);
 
-    // Update obstacles & forgiving collision detection
+    // Update obstacles & tighter, forgiving mobile-friendly hitboxes
     for (const obs of obstacles) {
       const obsSpeed = obs.type === "train_moving" ? worldSpeed + obs.speedBonus : worldSpeed;
       obs.z -= obsSpeed * dt;
 
+      if (graceTimer > 0) continue;
+
       const zFront = obs.z;
       const zBack = obs.z + obs.length;
-      const zOverlap = PLAYER_Z >= zFront - 0.025 && PLAYER_Z <= zBack + 0.02;
-      const laneOverlap = Math.abs(obs.lane - player.laneX) < 0.36;
+      const zOverlap = PLAYER_Z >= zFront - 0.006 && PLAYER_Z <= zBack - 0.008;
+      const laneOverlap = Math.abs(obs.lane - player.laneX) < 0.31;
 
       if (zOverlap && laneOverlap) {
         if (obs.type === "train_static" || obs.type === "train_moving") {
-          triggerGameOver();
+          triggerGameOver(obs.type === "train_moving" ? "ONCOMING TRAIN!" : "TRAIN COLLISION!");
           return;
         }
-        if (obs.type === "barrier_low" && player.y < 0.24) {
-          triggerGameOver();
+        if (obs.type === "barrier_low" && player.y < 0.18) {
+          triggerGameOver("TRIPPED ON BARRIER!");
           return;
         }
-        if (obs.type === "barrier_high" && !player.sliding && player.y < 0.35) {
-          triggerGameOver();
+        if (obs.type === "barrier_high" && !player.sliding && player.y < 0.36) {
+          triggerGameOver("HIT OVERHEAD SIGN!");
           return;
         }
       }
@@ -944,6 +1005,11 @@
 
     drawParticles();
     ctx.restore();
+
+    if (crashFlash > 0) {
+      ctx.fillStyle = `rgba(244, 63, 94, ${(crashFlash / 0.32) * 0.38})`;
+      ctx.fillRect(0, 0, width, height);
+    }
   }
 
   function loop(now) {
@@ -954,10 +1020,22 @@
     requestAnimationFrame(loop);
   }
 
-  /* ==================== Input Handling (Touch Swipe + Keyboard) ==================== */
+  /* ==================== Input Handling (Touch Swipe + Buffer + Keyboard) ==================== */
   let touchStartX = 0;
   let touchStartY = 0;
-  const SWIPE_THRESHOLD = 30;
+  let swipeHandled = false;
+  const SWIPE_THRESHOLD = 24;
+
+  function processSwipe(dx, dy) {
+    if (Math.abs(dx) < SWIPE_THRESHOLD && Math.abs(dy) < SWIPE_THRESHOLD) return false;
+    if (Math.abs(dx) > Math.abs(dy)) {
+      moveLane(dx > 0 ? 1 : -1);
+    } else {
+      if (dy < 0) jump();
+      else slide();
+    }
+    return true;
+  }
 
   canvas.addEventListener(
     "touchstart",
@@ -966,6 +1044,7 @@
       const t = e.changedTouches[0];
       touchStartX = t.clientX;
       touchStartY = t.clientY;
+      swipeHandled = false;
     },
     { passive: false }
   );
@@ -973,7 +1052,13 @@
   canvas.addEventListener(
     "touchmove",
     (e) => {
-      if (state === "playing") e.preventDefault();
+      if (state !== "playing") return;
+      e.preventDefault();
+      if (swipeHandled) return;
+      const t = e.changedTouches[0];
+      if (processSwipe(t.clientX - touchStartX, t.clientY - touchStartY)) {
+        swipeHandled = true;
+      }
     },
     { passive: false }
   );
@@ -983,18 +1068,9 @@
     (e) => {
       if (state !== "playing") return;
       e.preventDefault();
+      if (swipeHandled) return;
       const t = e.changedTouches[0];
-      const dx = t.clientX - touchStartX;
-      const dy = t.clientY - touchStartY;
-
-      if (Math.abs(dx) < SWIPE_THRESHOLD && Math.abs(dy) < SWIPE_THRESHOLD) return;
-
-      if (Math.abs(dx) > Math.abs(dy)) {
-        moveLane(dx > 0 ? 1 : -1);
-      } else {
-        if (dy < 0) jump();
-        else slide();
-      }
+      processSwipe(t.clientX - touchStartX, t.clientY - touchStartY);
     },
     { passive: false }
   );
@@ -1034,6 +1110,12 @@
     updateStoredUI();
   }
 
+  function toggleTouchPad() {
+    showTouchPad = !showTouchPad;
+    localStorage.setItem(STORAGE_KEYS.touchPad, String(showTouchPad));
+    updateStoredUI();
+  }
+
   /* ==================== Button Wiring & Boot ==================== */
   playBtn.addEventListener("click", startGame);
   playAgainBtn.addEventListener("click", startGame);
@@ -1041,6 +1123,16 @@
   resumeBtn.addEventListener("click", resumeGame);
   restartFromPauseBtn.addEventListener("click", startGame);
   muteBtn.addEventListener("click", toggleMute);
+  touchPadBtn.addEventListener("click", toggleTouchPad);
+
+  const bindTapBtn = (el, fn) => {
+    el.addEventListener("touchstart", (e) => { e.preventDefault(); fn(); }, { passive: false });
+    el.addEventListener("click", fn);
+  };
+  bindTapBtn(tcLeft, () => moveLane(-1));
+  bindTapBtn(tcRight, () => moveLane(1));
+  bindTapBtn(tcJump, jump);
+  bindTapBtn(tcSlide, slide);
 
   window.addEventListener("resize", resize);
   document.addEventListener("visibilitychange", () => {
